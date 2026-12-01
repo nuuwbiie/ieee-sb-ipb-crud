@@ -34,6 +34,22 @@ function konfirmasiHapus(namaItem, form) {
     });
     return false;
 }
+// Toggle tema terang/gelap. AdminLTE 4 memakai data-bs-theme pada <html> dan
+// menyimpan pilihan di localStorage key 'lte-theme' — tombol ini memakai
+// mekanisme yang sama, jadi pilihan tersimpan dan berlaku di semua halaman.
+document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        var html = document.documentElement;
+        var current = html.getAttribute('data-bs-theme') || 'light';
+        var next = current === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-bs-theme', next);
+        html.style.colorScheme = next;
+        try { localStorage.setItem('lte-theme', next); } catch (err) {}
+    });
+});
 // Umpan balik sukses/gagal (flash message) via SweetAlert2.
 document.addEventListener('DOMContentLoaded', function () {
     if (window.__flash) {

@@ -11,11 +11,33 @@
     display: block;
 }
 
-/* Logo asli IEEE SB IPB (hitam) di navbar atas yang terang. */
-.navbar-logo-hitam {
+/* Logo asli IEEE SB IPB di navbar atas: hitam di tema terang, putih di tema gelap.
+   AdminLTE memakai data-bs-theme="dark" pada <html> saat tema gelap, jadi
+   pergantian logo cukup lewat CSS — logo hitam tidak akan hilang di navbar gelap. */
+.navbar-logo {
     height: 30px;
     width: auto;
     display: block;
+}
+.navbar-logo-putih {
+    display: none;
+}
+[data-bs-theme="dark"] .navbar-logo-hitam {
+    display: none;
+}
+[data-bs-theme="dark"] .navbar-logo-putih {
+    display: block;
+}
+
+/* Ikon tombol toggle tema: bulan di tema terang, matahari di tema gelap. */
+.theme-icon-sun {
+    display: none;
+}
+[data-bs-theme="dark"] .theme-icon-moon {
+    display: none;
+}
+[data-bs-theme="dark"] .theme-icon-sun {
+    display: inline-block;
 }
 
 /* Tombol aksi tabel (Detail / Edit / Hapus): ukuran tetap 40px, ikon tepat di tengah.

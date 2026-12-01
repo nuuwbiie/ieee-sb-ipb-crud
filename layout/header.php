@@ -64,8 +64,15 @@ try {
                 </li>
             </ul>
             <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <button type="button" class="nav-link" id="theme-toggle" aria-label="Ganti tema" title="Ganti tema">
+                        <i class="bi bi-moon-fill theme-icon-moon"></i>
+                        <i class="bi bi-sun-fill theme-icon-sun"></i>
+                    </button>
+                </li>
                 <li class="nav-item d-none d-md-flex align-items-center">
-                    <img src="<?= $base ?>/assets/img/logo-ieee-sb-ipb-hitam.svg" alt="IEEE Student Branch IPB University" class="navbar-logo-hitam">
+                    <img src="<?= $base ?>/assets/img/logo-ieee-sb-ipb-hitam.svg" alt="IEEE Student Branch IPB University" class="navbar-logo navbar-logo-hitam">
+                    <img src="<?= $base ?>/assets/img/logo-ieee-sb-ipb-putih.svg" alt="IEEE Student Branch IPB University" class="navbar-logo navbar-logo-putih">
                 </li>
             </ul>
         </div>
