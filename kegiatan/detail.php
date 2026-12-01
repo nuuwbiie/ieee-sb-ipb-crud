@@ -38,15 +38,17 @@ $st = $pdo->prepare("SELECT * FROM laporan WHERE id_kegiatan = :id");
 $st->execute([':id' => $idDetail]);
 $detailLaporan = $st->fetch();
 
+$pageTitle = 'Detail Kegiatan';
+
 require_once __DIR__ . '/../layout/header.php';
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h4 class="fw-bold mb-0">Detail Kegiatan</h4>
-    <a href="index.php" class="btn btn-secondary">Kembali ke Daftar</a>
+<div class="d-flex justify-content-end mb-3">
+    <a href="index.php" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Kembali ke Daftar</a>
 </div>
 
-<div class="card p-4 mb-3">
+<div class="card mb-3">
+    <div class="card-body">
     <h5 class="fw-bold mb-1"><?= e($detail['nama_kegiatan']) ?></h5>
     <p class="mb-3"><?= badgeStatus($detail['status']) ?> <span class="badge bg-<?= $detail['jenis'] === 'Internal' ? 'info text-dark' : ($detail['jenis'] === 'Eksternal' ? 'warning text-dark' : 'secondary') ?>"><?= e($detail['jenis']) ?></span></p>
     <table class="table table-bordered align-middle mb-0">
@@ -65,39 +67,48 @@ require_once __DIR__ . '/../layout/header.php';
             <?php endif; ?>
         </tbody>
     </table>
-    <div class="mt-3">
-        <a href="edit.php?id=<?= (int)$detail['id_kegiatan'] ?>" class="btn btn-warning">Edit Kegiatan</a>
+    </div>
+    <div class="card-footer">
+        <a href="edit.php?id=<?= (int)$detail['id_kegiatan'] ?>" class="btn btn-warning"><i class="bi bi-pencil"></i> Edit Kegiatan</a>
     </div>
 </div>
 
 <div class="row g-3">
     <div class="col-md-6">
-        <div class="card p-3 h-100">
-            <h6 class="fw-bold">Proposal</h6>
+        <div class="card h-100">
+            <div class="card-header">
+                <h3 class="card-title">Proposal</h3>
+            </div>
+            <div class="card-body">
             <?php if ($detailProposal): ?>
                 <p class="mb-1">Status: <?= badgeStatus($detailProposal['status']) ?></p>
                 <p class="mb-1">Anggaran: <?= formatRupiah($detailProposal['anggaran']) ?></p>
                 <p class="mb-2 text-muted small">Diajukan: <?= e($detailProposal['tanggal_pengajuan']) ?></p>
-                <a href="../proposal/detail.php?id=<?= (int)$detailProposal['id_proposal'] ?>" class="btn btn-sm btn-info">Lihat Proposal</a>
+                <a href="../proposal/detail.php?id=<?= (int)$detailProposal['id_proposal'] ?>" class="btn btn-sm btn-info"><i class="bi bi-eye"></i> Lihat Proposal</a>
             <?php else: ?>
                 <p class="text-muted mb-2">Belum ada proposal untuk kegiatan ini.</p>
-                <a href="../proposal/create.php" class="btn btn-sm btn-primary">Ajukan Proposal</a>
+                <a href="../proposal/create.php" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg"></i> Ajukan Proposal</a>
             <?php endif; ?>
+            </div>
         </div>
     </div>
     <div class="col-md-6">
-        <div class="card p-3 h-100">
-            <h6 class="fw-bold">Laporan</h6>
+        <div class="card h-100">
+            <div class="card-header">
+                <h3 class="card-title">Laporan</h3>
+            </div>
+            <div class="card-body">
             <?php if ($detailLaporan): ?>
                 <p class="mb-1">Tanggal: <?= e($detailLaporan['tanggal_laporan']) ?></p>
                 <p class="mb-2">Realisasi: <?= formatRupiah($detailLaporan['realisasi_anggaran']) ?></p>
-                <a href="../laporan/detail.php?id=<?= (int)$detailLaporan['id_laporan'] ?>" class="btn btn-sm btn-info">Lihat Laporan</a>
+                <a href="../laporan/detail.php?id=<?= (int)$detailLaporan['id_laporan'] ?>" class="btn btn-sm btn-info"><i class="bi bi-eye"></i> Lihat Laporan</a>
             <?php elseif ($detail['status'] === 'Selesai'): ?>
                 <p class="text-muted mb-2">Belum ada laporan untuk kegiatan ini.</p>
-                <a href="../laporan/create.php" class="btn btn-sm btn-primary">Buat Laporan</a>
+                <a href="../laporan/create.php" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg"></i> Buat Laporan</a>
             <?php else: ?>
                 <p class="text-muted mb-0">Laporan baru bisa dibuat setelah status kegiatan Selesai (saat ini: <?= e($detail['status']) ?>).</p>
             <?php endif; ?>
+            </div>
         </div>
     </div>
 </div>

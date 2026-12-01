@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../config/db.php';
 $activeMenu = 'proposal';
 $base = '..';
+$pageTitle = 'Daftar Proposal Anggaran Kegiatan';
 
 $sql = "
     SELECT pr.*, k.nama_kegiatan, pk.nama_proker
@@ -16,14 +17,14 @@ $proposalList = $pdo->query($sql)->fetchAll();
 require_once __DIR__ . '/../layout/header.php';
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h4 class="fw-bold mb-0">Daftar Proposal Anggaran Kegiatan</h4>
-    <a href="create.php" class="btn btn-primary">+ Ajukan Proposal</a>
+<div class="d-flex justify-content-end mb-3">
+    <a href="create.php" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Ajukan Proposal</a>
 </div>
 
-<div class="card p-3">
-    <div class="table-responsive">
-        <table class="table table-bordered table-hover align-middle mb-0">
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
             <thead>
                 <tr>
                     <th width="5%">ID</th>
@@ -50,20 +51,23 @@ require_once __DIR__ . '/../layout/header.php';
                     <td><?= e($row['tanggal_persetujuan'] ?: '-') ?></td>
                     <td class="text-end fw-semibold"><?= formatRupiah($row['anggaran']) ?></td>
                     <td><?= badgeStatus($row['status']) ?></td>
-                    <td class="text-center">
-                        <a href="detail.php?id=<?= (int)$row['id_proposal'] ?>" class="btn btn-sm btn-info">Detail</a>
-                        <a href="edit.php?id=<?= (int)$row['id_proposal'] ?>" class="btn btn-sm btn-warning">Edit</a>
-                        <form method="POST" action="delete.php" class="d-inline" onsubmit="return konfirmasiHapus('Proposal <?= e(addslashes($row['nama_kegiatan'])) ?>')">
-                            <input type="hidden" name="aksi_hapus" value="1">
-                            <input type="hidden" name="id" value="<?= (int)$row['id_proposal'] ?>">
-                            <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
-                        </form>
+                    <td>
+                        <div class="d-flex justify-content-center">
+                            <a href="detail.php?id=<?= (int)$row['id_proposal'] ?>" class="btn btn-aksi btn-info" title="Detail" aria-label="Detail"><i class="bi bi-eye"></i></a>
+                            <a href="edit.php?id=<?= (int)$row['id_proposal'] ?>" class="btn btn-aksi btn-warning" title="Edit" aria-label="Edit"><i class="bi bi-pencil"></i></a>
+                            <form method="POST" action="delete.php" class="m-0" onsubmit="return konfirmasiHapus('Proposal <?= e(addslashes($row['nama_kegiatan'])) ?>', this)">
+                                <input type="hidden" name="aksi_hapus" value="1">
+                                <input type="hidden" name="id" value="<?= (int)$row['id_proposal'] ?>">
+                                <button type="submit" class="btn btn-aksi btn-danger" title="Hapus" aria-label="Hapus"><i class="bi bi-trash"></i></button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
                 <?php endforeach; ?>
             <?php endif; ?>
             </tbody>
         </table>
+        </div>
     </div>
 </div>
 

@@ -119,12 +119,13 @@ if (jenisSelect) {
 }
 ";
 
+$pageTitle = 'Tambah Kegiatan Baru';
+
 require_once __DIR__ . '/../layout/header.php';
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h4 class="fw-bold mb-0">Tambah Kegiatan Baru</h4>
-    <a href="index.php" class="btn btn-secondary">Kembali</a>
+<div class="d-flex justify-content-end mb-3">
+    <a href="index.php" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Kembali</a>
 </div>
 
 <?php if (!empty($errors)): ?>
@@ -133,8 +134,9 @@ require_once __DIR__ . '/../layout/header.php';
     </div>
 <?php endif; ?>
 
-<div class="card p-4">
+<div class="card">
     <form method="POST" action="">
+        <div class="card-body">
         <div class="row g-3">
             <div class="col-md-6">
                 <label class="form-label fw-semibold">Program Kerja Induk <span class="text-danger">*</span></label>
@@ -198,8 +200,9 @@ require_once __DIR__ . '/../layout/header.php';
                 <textarea name="deskripsi" class="form-control" rows="3"><?= e($data['deskripsi']) ?></textarea>
             </div>
         </div>
-        <div class="mt-4">
-            <button type="submit" class="btn btn-primary">Simpan Kegiatan</button>
+        </div>
+        <div class="card-footer">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Simpan Kegiatan</button>
         </div>
     </form>
 </div>

@@ -37,15 +37,17 @@ $st = $pdo->prepare("
 $st->execute([':id' => $idDetail]);
 $detailKegiatan = $st->fetchAll();
 
+$pageTitle = 'Detail Program Kerja';
+
 require_once __DIR__ . '/../layout/header.php';
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h4 class="fw-bold mb-0">Detail Program Kerja</h4>
-    <a href="index.php" class="btn btn-secondary">Kembali ke Daftar</a>
+<div class="d-flex justify-content-end mb-3">
+    <a href="index.php" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Kembali ke Daftar</a>
 </div>
 
-<div class="card p-4 mb-3">
+<div class="card mb-3">
+    <div class="card-body">
     <h5 class="fw-bold mb-1"><?= e($detail['nama_proker']) ?></h5>
     <p class="mb-3"><?= badgeStatus($detail['status']) ?> <span class="text-muted"><?= e($detail['nama_divisi']) ?> &nbsp;|&nbsp; Periode <?= e($detail['tahun_mulai'] . '/' . $detail['tahun_selesai']) ?></span></p>
     <table class="table table-bordered align-middle mb-0">
@@ -57,19 +59,25 @@ require_once __DIR__ . '/../layout/header.php';
             <tr><th>Target / Indikator</th><td><?= e($detail['target'] ?: '-') ?></td></tr>
         </tbody>
     </table>
-    <div class="mt-3">
-        <a href="edit.php?id=<?= (int)$detail['id_proker'] ?>" class="btn btn-warning">Edit Program Kerja</a>
-        <a href="../kegiatan/create.php" class="btn btn-primary">+ Tambah Kegiatan di Proker Ini</a>
+    </div>
+    <div class="card-footer">
+        <a href="edit.php?id=<?= (int)$detail['id_proker'] ?>" class="btn btn-warning"><i class="bi bi-pencil"></i> Edit Program Kerja</a>
+        <a href="../kegiatan/create.php" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Tambah Kegiatan di Proker Ini</a>
     </div>
 </div>
 
-<div class="card p-3">
-    <h6 class="fw-bold mb-3">Kegiatan dalam Program Kerja Ini (<?= count($detailKegiatan) ?>)</h6>
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Kegiatan dalam Program Kerja Ini (<?= count($detailKegiatan) ?>)</h3>
+    </div>
     <?php if (empty($detailKegiatan)): ?>
-        <p class="text-muted mb-0">Belum ada kegiatan di program kerja ini.</p>
+        <div class="card-body">
+            <p class="text-muted mb-0">Belum ada kegiatan di program kerja ini.</p>
+        </div>
     <?php else: ?>
+    <div class="card-body p-0">
     <div class="table-responsive">
-        <table class="table table-bordered table-hover align-middle mb-0">
+        <table class="table table-hover align-middle mb-0">
             <thead>
                 <tr>
                     <th width="5%">ID</th>
@@ -88,14 +96,17 @@ require_once __DIR__ . '/../layout/header.php';
                     <td><span class="badge bg-<?= $kg['jenis'] === 'Internal' ? 'info text-dark' : ($kg['jenis'] === 'Eksternal' ? 'warning text-dark' : 'secondary') ?>"><?= e($kg['jenis']) ?></span></td>
                     <td><?= e($kg['tanggal_mulai']) ?></td>
                     <td><?= badgeStatus($kg['status']) ?></td>
-                    <td class="text-center">
-                        <a href="../kegiatan/detail.php?id=<?= (int)$kg['id_kegiatan'] ?>" class="btn btn-sm btn-info">Detail</a>
-                        <a href="../kegiatan/edit.php?id=<?= (int)$kg['id_kegiatan'] ?>" class="btn btn-sm btn-warning">Edit</a>
+                    <td>
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="../kegiatan/detail.php?id=<?= (int)$kg['id_kegiatan'] ?>" class="btn btn-aksi btn-info" title="Detail" aria-label="Detail"><i class="bi bi-eye"></i></a>
+                            <a href="../kegiatan/edit.php?id=<?= (int)$kg['id_kegiatan'] ?>" class="btn btn-aksi btn-warning" title="Edit" aria-label="Edit"><i class="bi bi-pencil"></i></a>
+                        </div>
                     </td>
                 </tr>
                 <?php endforeach; ?>
             </tbody>
         </table>
+    </div>
     </div>
     <?php endif; ?>
 </div>

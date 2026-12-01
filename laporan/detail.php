@@ -27,16 +27,18 @@ if (!$detail) {
     exit;
 }
 
+$pageTitle = 'Detail Laporan';
+
 require_once __DIR__ . '/../layout/header.php';
 ?>
 
 <?php $selisihDetail = $detail['anggaran_proposal'] !== null ? ((float)$detail['anggaran_proposal'] - (float)$detail['realisasi_anggaran']) : null; ?>
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h4 class="fw-bold mb-0">Detail Laporan</h4>
-    <a href="index.php" class="btn btn-secondary">Kembali ke Daftar</a>
+<div class="d-flex justify-content-end mb-3">
+    <a href="index.php" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Kembali ke Daftar</a>
 </div>
 
-<div class="card p-4 mb-3">
+<div class="card mb-3">
+    <div class="card-body">
     <h5 class="fw-bold mb-1">Laporan: <?= e($detail['nama_kegiatan']) ?></h5>
     <p class="mb-3 text-muted">Program Kerja: <a href="../program_kerja/detail.php?id=<?= (int)$detail['id_proker'] ?>"><?= e($detail['nama_proker']) ?></a> &nbsp;|&nbsp; Status Kegiatan: <?= badgeStatus($detail['status_kegiatan']) ?></p>
     <table class="table table-bordered align-middle mb-0">
@@ -52,10 +54,11 @@ require_once __DIR__ . '/../layout/header.php';
             <tr><th>Evaluasi &amp; Kendala</th><td><?= e($detail['evaluasi'] ?: '-') ?></td></tr>
         </tbody>
     </table>
-    <div class="mt-3">
-        <a href="edit.php?id=<?= (int)$detail['id_laporan'] ?>" class="btn btn-warning">Edit Laporan</a>
+    </div>
+    <div class="card-footer">
+        <a href="edit.php?id=<?= (int)$detail['id_laporan'] ?>" class="btn btn-warning"><i class="bi bi-pencil"></i> Edit Laporan</a>
         <?php if ($detail['id_proposal']): ?>
-        <a href="../proposal/detail.php?id=<?= (int)$detail['id_proposal'] ?>" class="btn btn-info">Lihat Proposal Terkait</a>
+        <a href="../proposal/detail.php?id=<?= (int)$detail['id_proposal'] ?>" class="btn btn-info"><i class="bi bi-eye"></i> Lihat Proposal Terkait</a>
         <?php endif; ?>
     </div>
 </div>

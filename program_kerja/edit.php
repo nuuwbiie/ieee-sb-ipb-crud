@@ -68,12 +68,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $divisiList  = $pdo->query("SELECT id_divisi, nama_divisi FROM divisi ORDER BY nama_divisi")->fetchAll();
 $periodeList = $pdo->query("SELECT id_periode, tahun_mulai, tahun_selesai, status FROM periode ORDER BY tahun_mulai DESC")->fetchAll();
 
+$pageTitle = 'Edit Program Kerja #' . (int)$idEdit;
+
 require_once __DIR__ . '/../layout/header.php';
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h4 class="fw-bold mb-0">Edit Program Kerja #<?= (int)$idEdit ?></h4>
-    <a href="index.php" class="btn btn-secondary">Kembali</a>
+<div class="d-flex justify-content-end mb-3">
+    <a href="index.php" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Kembali</a>
 </div>
 
 <?php if (!empty($errors)): ?>
@@ -82,8 +83,9 @@ require_once __DIR__ . '/../layout/header.php';
     </div>
 <?php endif; ?>
 
-<div class="card p-4">
+<div class="card">
     <form method="POST" action="">
+        <div class="card-body">
         <div class="row g-3">
             <div class="col-md-6">
                 <label class="form-label fw-semibold">Divisi Penyelenggara <span class="text-danger">*</span></label>
@@ -128,8 +130,9 @@ require_once __DIR__ . '/../layout/header.php';
                 <textarea name="target" class="form-control" rows="2"><?= e($data['target']) ?></textarea>
             </div>
         </div>
-        <div class="mt-4">
-            <button type="submit" class="btn btn-warning">Simpan Perubahan</button>
+        </div>
+        <div class="card-footer">
+            <button type="submit" class="btn btn-warning"><i class="bi bi-check-lg"></i> Simpan Perubahan</button>
         </div>
     </form>
 </div>
