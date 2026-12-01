@@ -30,15 +30,17 @@ if (!$detail) {
     exit;
 }
 
+$pageTitle = 'Detail Proposal';
+
 require_once __DIR__ . '/../layout/header.php';
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h4 class="fw-bold mb-0">Detail Proposal</h4>
-    <a href="index.php" class="btn btn-secondary">Kembali ke Daftar</a>
+<div class="d-flex justify-content-end mb-3">
+    <a href="index.php" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Kembali ke Daftar</a>
 </div>
 
-<div class="card p-4 mb-3">
+<div class="card mb-3">
+    <div class="card-body">
     <h5 class="fw-bold mb-1">Proposal: <?= e($detail['nama_kegiatan']) ?></h5>
     <p class="mb-3"><?= badgeStatus($detail['status']) ?> <span class="text-muted">Program Kerja: <a href="../program_kerja/detail.php?id=<?= (int)$detail['id_proker'] ?>"><?= e($detail['nama_proker']) ?></a></span></p>
     <table class="table table-bordered align-middle mb-0">
@@ -51,8 +53,9 @@ require_once __DIR__ . '/../layout/header.php';
             <tr><th>Catatan / Rincian Anggaran</th><td><?= e($detail['catatan'] ?: '-') ?></td></tr>
         </tbody>
     </table>
-    <div class="mt-3">
-        <a href="edit.php?id=<?= (int)$detail['id_proposal'] ?>" class="btn btn-warning">Edit Proposal</a>
+    </div>
+    <div class="card-footer">
+        <a href="edit.php?id=<?= (int)$detail['id_proposal'] ?>" class="btn btn-warning"><i class="bi bi-pencil"></i> Edit Proposal</a>
     </div>
 </div>
 

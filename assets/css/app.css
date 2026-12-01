@@ -1,0 +1,47 @@
+/* app.css — override MINIMAL. Selebihnya memakai class AdminLTE / Bootstrap / SweetAlert2. */
+
+/* Logo asli IEEE SB IPB (putih) di brand sidebar gelap — lockup lebar, bukan ikon kecil. */
+.sidebar-brand .brand-link {
+    justify-content: center;
+    padding: 0.75rem 0.5rem;
+}
+.brand-logo-putih {
+    width: 185px;
+    height: auto;
+    display: block;
+}
+
+/* Logo asli IEEE SB IPB (hitam) di navbar atas yang terang. */
+.navbar-logo-hitam {
+    height: 30px;
+    width: auto;
+    display: block;
+}
+
+/* Tombol aksi tabel (Detail / Edit / Hapus): ukuran tetap 40px, ikon tepat di tengah.
+   Jarak antar tombol pakai margin (bukan gap flexbox) agar tetap renggang di
+   semua mesin render, termasuk wkhtmltoimage yang tidak mendukung gap.
+   Ikon diposisikan absolut + translate agar tetap di tengah walau tombolnya
+   elemen <button> (tombol Hapus) — inline-flex di WebKit tua tidak
+   menengahkan isi <button> dengan benar. */
+.btn-aksi {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    margin: 0 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1;
+    position: relative;
+}
+
+.btn-aksi .bi {
+    font-size: 1.1rem;
+    line-height: 1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}

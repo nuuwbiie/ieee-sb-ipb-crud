@@ -59,13 +59,12 @@ function setFlash(string $type, string $message): void {
 }
  
 function showFlash(): void {
+    // Pesan disimpan sebagai variabel JS; footer.php menampilkannya via SweetAlert2.
     if (!empty($_SESSION['flash'])) {
-        $type = e($_SESSION['flash']['type']);
-        $msg  = e($_SESSION['flash']['message']);
-        echo "<div class='alert alert-{$type} alert-dismissible fade show' role='alert'>
-                {$msg}
-                <button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button>
-              </div>";
+        $type = $_SESSION['flash']['type'];
+        $msg  = $_SESSION['flash']['message'];
+        $icon = ($type === 'success') ? 'success' : 'error';
+        echo '<script>window.__flash = ' . json_encode(['icon' => $icon, 'text' => $msg], JSON_UNESCAPED_UNICODE) . ';</script>';
         unset($_SESSION['flash']);
     }
 }

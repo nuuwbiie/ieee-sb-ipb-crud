@@ -41,7 +41,29 @@ Program Kerja → Kegiatan → Proposal → Laporan
   proker → kegiatan → proposal → laporan.
 
 Semua operasi tulis memakai PDO prepared statement. Hapus memakai konfirmasi
-JavaScript `confirm()`.
+SweetAlert2 (pop-up warning dengan tombol "Ya, Hapus!" dan "Batal"); notifikasi
+sukses/gagal setelah aksi juga memakai SweetAlert2.
+
+## Tampilan (AdminLTE 4 + SweetAlert2)
+
+Varian ini adalah restyle dari kode asli (repo `nuuwbiie/ieee-sb-ipb-crud`):
+seluruh halaman memakai komponen **AdminLTE 4** (sidebar + top navbar +
+content header + card + small-box KPI) dan **SweetAlert2** untuk konfirmasi
+dan notifikasi. CSS custom seminimal mungkin (hanya ukuran tombol aksi di
+`assets/css/app.css`).
+
+Semua library disimpan **lokal** di `assets/` (tanpa CDN), jadi aplikasi
+jalan offline:
+
+| Library | Versi | Lokasi |
+|---|---|---|
+| AdminLTE | 4.10.4 | `assets/adminlte/` (css, js, logo) |
+| Bootstrap | 5.3.3 | `assets/bootstrap/` |
+| Bootstrap Icons | 1.13.2 | `assets/bootstrap-icons/` (css + font woff/woff2) |
+| SweetAlert2 | 11.26.26 | `assets/sweetalert2/` |
+
+Tidak ada flow login — tidak ada elemen profil/user di mana pun. Aksi per
+baris tabel tetap 3 (Detail, Edit, Hapus) dengan tombol ikon 40px.
 
 ## Struktur folder
 
@@ -58,6 +80,9 @@ ieee-sb-ipb-crud/
 ├── proposal/            # index, create, edit, detail, delete
 ├── laporan/             # index, create, edit, detail, delete
 ├── database.sql         # Skema + data awal (11 tabel)
+├── assets/              # Library lokal (AdminLTE, Bootstrap, Bootstrap Icons, SweetAlert2)
+│   └── css/
+│       └── app.css      # Override minimal (ukuran tombol aksi)
 └── README.md
 ```
 
@@ -97,7 +122,6 @@ http://localhost/ieee-sb-ipb-crud/
 ## Catatan
 
 - Membutuhkan PHP 8.x dengan ekstensi `pdo_pgsql` dan PostgreSQL 16.
-- Bootstrap 5.3 dimuat dari CDN (jsDelivr), jadi butuh koneksi internet saat
-  membuka aplikasi. Untuk demo offline, unduh `bootstrap.min.css` dan
-  `bootstrap.bundle.min.js` lalu sesuaikan tautan di `layout/header.php`
-  dan `layout/footer.php`.
+- Semua aset (AdminLTE, Bootstrap, Bootstrap Icons, SweetAlert2) sudah
+  dibundel lokal di `assets/`, jadi aplikasi jalan tanpa internet dan tanpa
+  CDN.
