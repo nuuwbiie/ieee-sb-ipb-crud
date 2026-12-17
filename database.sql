@@ -89,7 +89,7 @@ CREATE TABLE kegiatan (
     CHECK (tanggal_selesai IS NULL OR tanggal_selesai >= tanggal_mulai)
 );
  
--- Tabel 8: KEGIATAN_INTERNAL
+-- Tabel 8: KEGIATAN_INTERNAL (subclass ISA dari KEGIATAN)
 CREATE TABLE kegiatan_internal (
     id_kegiatan INT PRIMARY KEY REFERENCES kegiatan(id_kegiatan)
         ON DELETE CASCADE,
@@ -97,7 +97,7 @@ CREATE TABLE kegiatan_internal (
     sifat_kehadiran VARCHAR(50)
 );
  
--- Tabel 9: KEGIATAN_EKSTERNAL
+-- Tabel 9: KEGIATAN_EKSTERNAL (subclass ISA dari KEGIATAN)
 CREATE TABLE kegiatan_eksternal (
     id_kegiatan INT PRIMARY KEY REFERENCES kegiatan(id_kegiatan)
         ON DELETE CASCADE,
@@ -105,7 +105,7 @@ CREATE TABLE kegiatan_eksternal (
     mitra_kolaborasi VARCHAR(150)
 );
  
--- Tabel 10: PROPOSAL
+-- Tabel 10: PROPOSAL (entitas kuat ber-PK mandiri, partisipasi total pada kegiatan)
 CREATE TABLE proposal (
     id_proposal SERIAL PRIMARY KEY,
     id_kegiatan INT NOT NULL UNIQUE REFERENCES kegiatan(id_kegiatan),
@@ -114,10 +114,11 @@ CREATE TABLE proposal (
     status VARCHAR(20) NOT NULL
         CHECK (status IN ('Diajukan', 'Direvisi', 'Disetujui', 'Ditolak')),
     anggaran NUMERIC(15, 2) NOT NULL CHECK (anggaran >= 0),
-    catatan TEXT
+    catatan TEXT,
+    CHECK (tanggal_persetujuan IS NULL OR tanggal_persetujuan >= tanggal_pengajuan)
 );
  
--- Tabel 11: LAPORAN
+-- Tabel 11: LAPORAN (entitas kuat ber-PK mandiri, partisipasi total pada kegiatan)
 CREATE TABLE laporan (
     id_laporan SERIAL PRIMARY KEY,
     id_kegiatan INT NOT NULL UNIQUE REFERENCES kegiatan(id_kegiatan),
@@ -189,60 +190,60 @@ INSERT INTO program_kerja (id_divisi, id_periode, nama_proker, deskripsi,
     target, status) VALUES
 (1, 5, 'SIEEEminar 1',
     'Seminar edukasi yang diselenggarakan oleh divisi Education.',
-    NULL, 'Selesai'),
+    'Peserta memahami topik seminar dan dapat menerapkannya dalam kegiatan akademik maupun organisasi.', 'Selesai'),
 (2, 5, 'On Boarding',
     'Program pengenalan anggota baru IEEE SB IPB.',
-    NULL, 'Selesai'),
+    'Anggota baru mengenal struktur, divisi, budaya kerja, dan agenda IEEE SB IPB.', 'Selesai'),
 (2, 5, 'Farewell Party',
     'Acara perpisahan anggota IEEE SB IPB.',
-    NULL, 'Selesai'),
+    'Pengurus dan anggota yang mengakhiri masa kepengurusan mendapat apresiasi dan kesempatan berbagi pengalaman.', 'Selesai'),
 (3, 5, 'EPIC (Engaging Partnership IEEE Collaboration)',
     'Program kolaborasi kemitraan IEEE SB IPB dengan pihak eksternal.',
-    NULL, 'Selesai'),
+    'Terbangun jejaring kolaborasi dan peluang program bersama dengan mitra eksternal.', 'Selesai'),
 (3, 5, 'CompvIEEEx (Company Visit IEEE)',
     'Kunjungan perusahaan (company visit) IEEE SB IPB.',
-    NULL, 'Selesai'),
+    'Peserta memperoleh gambaran dunia industri, proses bisnis, dan peluang karier dari perusahaan yang dikunjungi.', 'Selesai'),
 (4, 5, 'Website IEEE SB IPB',
     'Website resmi IEEE Student Branch IPB University.',
-    NULL, 'Berjalan');
+    'Website resmi terpublikasi sebagai media profil, informasi kegiatan, dan publikasi IEEE SB IPB.', 'Berjalan');
  
 INSERT INTO kegiatan (id_proker, nama_kegiatan, tanggal_mulai, tanggal_selesai,
     lokasi, deskripsi, status) VALUES
 (2, 'On Boarding', '2026-02-14', '2026-02-14',
-    'RK. Pinus', NULL, 'Selesai'),
+    'RK. Pinus', 'Pengenalan organisasi, divisi, dan agenda kerja kepada anggota baru IEEE SB IPB.', 'Selesai'),
 (1, 'SIEEEminar 1', '2026-05-02', '2026-05-02',
-    'RK. CCR 1.05', NULL, 'Selesai'),
+    'RK. CCR 1.05', 'Seminar edukasi divisi Education untuk menambah wawasan peserta mengenai topik yang dibahas narasumber.', 'Selesai'),
 (3, 'Farewell Party', '2026-04-26', '2026-04-26',
-    'Lapangan CCR', NULL, 'Selesai'),
+    'Lapangan CCR', 'Acara apresiasi dan perpisahan bagi pengurus serta anggota yang mengakhiri masa kepengurusan.', 'Selesai'),
 (4, 'EPIC (Engaging Partnership IEEE Collaboration)', '2026-05-24', '2026-05-24',
-    'Zoom Meeting', NULL, 'Selesai'),
+    'Zoom Meeting', 'Forum kolaborasi daring untuk memperkenalkan program dan membuka peluang kerja sama dengan mitra eksternal.', 'Selesai'),
 (5, 'CompvIEEEx (Company Visit IEEE)', '2026-08-13', '2026-08-13',
-    'AstraPay', NULL, 'Selesai');
+    'AstraPay', 'Kunjungan perusahaan untuk mengenal lingkungan kerja, proses bisnis, dan peluang karier di AstraPay.', 'Selesai');
  
 INSERT INTO kegiatan_internal (id_kegiatan, target_internal, sifat_kehadiran) VALUES
-(1, NULL, NULL),
-(3, NULL, NULL);
+(1, 'Anggota baru IEEE SB IPB periode 2025/2026', 'Wajib hadir luring'),
+(3, 'Pengurus dan anggota IEEE SB IPB yang mengakhiri masa kepengurusan', 'Undangan internal, hadir luring');
  
 INSERT INTO kegiatan_eksternal (id_kegiatan, biaya_tiket, mitra_kolaborasi) VALUES
-(2, NULL, NULL),
-(4, NULL, NULL),
-(5, NULL, 'AstraPay');
+(2, 0, 'Narasumber seminar dan peserta dari kalangan mahasiswa'),
+(4, 0, 'Mitra kolaborasi eksternal IEEE'),
+(5, 0, 'AstraPay');
  
 INSERT INTO proposal (id_kegiatan, tanggal_pengajuan, tanggal_persetujuan,
     status, anggaran, catatan) VALUES
-(1, '2026-01-15', '2026-02-01', 'Disetujui', 5000000, NULL),
-(2, '2026-04-02', '2026-04-18', 'Disetujui', 3000000, NULL),
-(3, '2026-03-27', '2026-04-12', 'Disetujui', 1000000, NULL),
-(4, '2026-04-24', '2026-05-10', 'Disetujui', 2000000, NULL),
-(5, '2026-07-14', '2026-07-30', 'Disetujui', 1500000, NULL);
+(1, '2026-01-15', '2026-02-01', 'Disetujui', 5000000, 'Anggaran untuk konsumsi, perlengkapan peserta, dokumentasi, dan kebutuhan operasional kegiatan.'),
+(2, '2026-04-02', '2026-04-18', 'Disetujui', 3000000, 'Anggaran untuk narasumber, konsumsi, publikasi, dokumentasi, dan perlengkapan seminar.'),
+(3, '2026-03-27', '2026-04-12', 'Disetujui', 1000000, 'Anggaran untuk konsumsi, dekorasi sederhana, dokumentasi, dan apresiasi peserta.'),
+(4, '2026-04-24', '2026-05-10', 'Disetujui', 2000000, 'Anggaran untuk publikasi, dokumentasi, apresiasi mitra, dan kebutuhan operasional forum daring.'),
+(5, '2026-07-14', '2026-07-30', 'Disetujui', 1500000, 'Anggaran untuk transportasi peserta, konsumsi, dokumentasi, dan cenderamata kunjungan.');
  
 INSERT INTO laporan (id_kegiatan, tanggal_laporan, ringkasan,
     realisasi_anggaran, hasil_kegiatan, evaluasi) VALUES
-(1, '2026-02-21', NULL, 4800000, NULL, NULL),
-(2, '2026-05-09', NULL, 2900000, NULL, NULL),
-(3, '2026-05-03', NULL, 950000, NULL, NULL),
-(4, '2026-05-31', NULL, 1900000, NULL, NULL),
-(5, '2026-08-20', NULL, 1400000, NULL, NULL);
+(1, '2026-02-21', 'Kegiatan pengenalan anggota baru telah dilaksanakan sesuai rencana dan peserta mengikuti rangkaian acara hingga selesai.', 4800000, 'Anggota baru mengenal struktur organisasi, divisi, dan agenda IEEE SB IPB.', 'Koordinasi teknis dan ketepatan waktu sesi perlu ditingkatkan pada kegiatan berikutnya.'),
+(2, '2026-05-09', 'Seminar edukasi telah terlaksana dengan penyampaian materi dan sesi diskusi bersama peserta.', 2900000, 'Peserta memperoleh wawasan baru dari materi seminar dan aktif mengikuti sesi tanya jawab.', 'Publikasi dan pengingat peserta dapat dimulai lebih awal agar kehadiran lebih optimal.'),
+(3, '2026-05-03', 'Acara perpisahan telah dilaksanakan sebagai bentuk apresiasi kepada pengurus dan anggota yang mengakhiri masa kepengurusan.', 950000, 'Peserta dapat berbagi pengalaman dan mempererat hubungan antaranggota IEEE SB IPB.', 'Persiapan perlengkapan acara perlu dilakukan lebih awal agar rangkaian kegiatan berjalan lebih lancar.'),
+(4, '2026-05-31', 'Forum kolaborasi daring telah dilaksanakan untuk memperkenalkan program dan membuka peluang kerja sama eksternal.', 1900000, 'Terjalin komunikasi awal dengan mitra eksternal dan diperoleh masukan untuk peluang kolaborasi berikutnya.', 'Tindak lanjut komunikasi dengan mitra perlu dijadwalkan secara berkala setelah kegiatan.'),
+(5, '2026-08-20', 'Kunjungan perusahaan ke AstraPay telah dilaksanakan dan peserta mengikuti pemaparan serta diskusi mengenai dunia industri.', 1400000, 'Peserta memperoleh gambaran proses bisnis, budaya kerja, dan peluang karier di perusahaan teknologi finansial.', 'Persiapan pertanyaan dan pembagian kelompok diskusi dapat dibuat lebih terstruktur pada kunjungan berikutnya.');
 
 -- ==========================================================================
 -- SELESAI

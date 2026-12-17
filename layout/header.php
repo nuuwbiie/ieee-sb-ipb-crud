@@ -2,6 +2,7 @@
 // layout/header.php — AdminLTE 4: doctype, top navbar, sidebar, pembuka content.
 // Dipakai semua halaman. Variabel yang diset sebelum include:
 //   $activeMenu   : 'dashboard' | 'proker' | 'kegiatan' | 'proposal' | 'laporan'
+//                   | 'mahasiswa' | 'pengurus' | 'jabatan' | 'divisi' | 'periode'
 //   $base         : '.' untuk halaman root, '..' untuk halaman di subfolder
 //   $pageTitle    : judul halaman (opsional; default = nama menu aktif)
 //   $pageSubtitle : subjudul kecil di bawah judul (opsional)
@@ -13,6 +14,11 @@ $menuTitles = [
     'kegiatan'  => 'Kegiatan',
     'proposal'  => 'Proposal',
     'laporan'   => 'Laporan',
+    'mahasiswa' => 'Mahasiswa',
+    'pengurus'  => 'Pengurus',
+    'jabatan'   => 'Jabatan',
+    'divisi'    => 'Divisi',
+    'periode'   => 'Periode',
 ];
 $menuUrls = [
     'dashboard' => 'index.php',
@@ -20,6 +26,11 @@ $menuUrls = [
     'kegiatan'  => 'kegiatan/',
     'proposal'  => 'proposal/',
     'laporan'   => 'laporan/',
+    'mahasiswa' => 'mahasiswa/',
+    'pengurus'  => 'pengurus/',
+    'jabatan'   => 'jabatan/',
+    'divisi'    => 'divisi/',
+    'periode'   => 'periode/',
 ];
 $menuTitle = $menuTitles[$activeMenu] ?? 'Dashboard';
 $pageTitle = $pageTitle ?? $menuTitle;
@@ -27,11 +38,17 @@ $pageTitle = $pageTitle ?? $menuTitle;
 // Hitung badge menu sidebar (jumlah data per entitas). $pdo sudah tersedia
 // karena tiap halaman me-require config/db.php sebelum include header ini.
 $countProker = $countKegiatan = $countProposal = $countLaporan = 0;
+$countMahasiswa = $countPengurus = $countJabatan = $countDivisi = $countPeriode = 0;
 try {
     $countProker   = (int) $pdo->query("SELECT COUNT(*) FROM program_kerja")->fetchColumn();
     $countKegiatan = (int) $pdo->query("SELECT COUNT(*) FROM kegiatan")->fetchColumn();
     $countProposal = (int) $pdo->query("SELECT COUNT(*) FROM proposal")->fetchColumn();
     $countLaporan  = (int) $pdo->query("SELECT COUNT(*) FROM laporan")->fetchColumn();
+    $countMahasiswa = (int) $pdo->query("SELECT COUNT(*) FROM mahasiswa")->fetchColumn();
+    $countPengurus  = (int) $pdo->query("SELECT COUNT(*) FROM pengurus")->fetchColumn();
+    $countJabatan   = (int) $pdo->query("SELECT COUNT(*) FROM jabatan")->fetchColumn();
+    $countDivisi    = (int) $pdo->query("SELECT COUNT(*) FROM divisi")->fetchColumn();
+    $countPeriode   = (int) $pdo->query("SELECT COUNT(*) FROM periode")->fetchColumn();
 } catch (Throwable $e) {
     // Biarkan badge 0 bila tabel belum ada / database belum dibuat.
 }
@@ -118,6 +135,37 @@ try {
                         <a href="<?= $base ?>/laporan/" class="nav-link <?= $activeMenu === 'laporan' ? 'active' : '' ?>">
                             <i class="nav-icon bi bi-file-text"></i>
                             <p>Laporan <span class="nav-badge badge text-bg-primary"><?= $countLaporan ?></span></p>
+                        </a>
+                    </li>
+                    <li class="nav-header">DATA MASTER</li>
+                    <li class="nav-item">
+                        <a href="<?= $base ?>/mahasiswa/" class="nav-link <?= $activeMenu === 'mahasiswa' ? 'active' : '' ?>">
+                            <i class="nav-icon bi bi-people"></i>
+                            <p>Mahasiswa <span class="nav-badge badge text-bg-primary"><?= $countMahasiswa ?></span></p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="<?= $base ?>/pengurus/" class="nav-link <?= $activeMenu === 'pengurus' ? 'active' : '' ?>">
+                            <i class="nav-icon bi bi-person-badge"></i>
+                            <p>Pengurus <span class="nav-badge badge text-bg-primary"><?= $countPengurus ?></span></p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="<?= $base ?>/jabatan/" class="nav-link <?= $activeMenu === 'jabatan' ? 'active' : '' ?>">
+                            <i class="nav-icon bi bi-diagram-3"></i>
+                            <p>Jabatan <span class="nav-badge badge text-bg-primary"><?= $countJabatan ?></span></p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="<?= $base ?>/divisi/" class="nav-link <?= $activeMenu === 'divisi' ? 'active' : '' ?>">
+                            <i class="nav-icon bi bi-building"></i>
+                            <p>Divisi <span class="nav-badge badge text-bg-primary"><?= $countDivisi ?></span></p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="<?= $base ?>/periode/" class="nav-link <?= $activeMenu === 'periode' ? 'active' : '' ?>">
+                            <i class="nav-icon bi bi-calendar-range"></i>
+                            <p>Periode <span class="nav-badge badge text-bg-primary"><?= $countPeriode ?></span></p>
                         </a>
                     </li>
                 </ul>

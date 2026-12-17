@@ -40,6 +40,22 @@ Program Kerja → Kegiatan → Proposal → Laporan
   yang disetujui, total realisasi laporan, dan tabel monitoring keterkaitan
   proker → kegiatan → proposal → laporan.
 
+### Data master (Fase 5)
+
+Agar seluruh 11 tabel terpakai di aplikasi, ditambahkan modul data master:
+
+- **Mahasiswa** — daftar, tambah, ubah, hapus, detail (beserta riwayat
+  kepengurusan). NIM 10–11 karakter dan unik; email dan nomor telepon unik;
+  hapus ditolak bila masih tercatat sebagai pengurus.
+- **Pengurus** — daftar, tambah, ubah, hapus, detail (termasuk nama atasan
+  dan daftar bawahan). Satu mahasiswa hanya satu kali menjadi pengurus pada
+  periode yang sama; tanggal selesai tidak boleh sebelum tanggal mulai;
+  hapus ditolak bila masih menjadi atasan pengurus lain.
+- **Jabatan** — daftar, tambah, ubah, hapus, detail. Hapus ditolak bila
+  masih dipakai pengurus.
+- **Divisi** dan **Periode** — daftar dan detail beserta jumlah program
+  kerja dan pengurus terkait.
+
 Semua operasi tulis memakai PDO prepared statement. Hapus memakai konfirmasi
 SweetAlert2 (pop-up warning dengan tombol "Ya, Hapus!" dan "Batal"); notifikasi
 sukses/gagal setelah aksi juga memakai SweetAlert2.
@@ -71,7 +87,8 @@ baris tabel tetap 3 (Detail, Edit, Hapus) dengan tombol ikon 40px.
 ieee-sb-ipb-crud/
 ├── index.php            # Dashboard (halaman utama)
 ├── config/
-│   └── db.php           # Koneksi database + helper (escape, Rupiah, badge, flash)
+│   ├── db.php           # Koneksi database + helper (escape, Rupiah, badge, flash)
+│   └── db.example.php   # Template koneksi (salin menjadi db.php)
 ├── layout/
 │   ├── header.php       # Navbar + pembuka halaman
 │   └── footer.php       # Penutup halaman + script
@@ -79,6 +96,11 @@ ieee-sb-ipb-crud/
 ├── kegiatan/            # index, create, edit, detail, delete
 ├── proposal/            # index, create, edit, detail, delete
 ├── laporan/             # index, create, edit, detail, delete
+├── mahasiswa/           # index, create, edit, detail, delete (data master)
+├── pengurus/            # index, create, edit, detail, delete (data master)
+├── jabatan/             # index, create, edit, detail, delete (data master)
+├── divisi/              # index, detail (data master)
+├── periode/             # index, detail (data master)
 ├── database.sql         # Skema + data awal (11 tabel)
 ├── assets/              # Library lokal (AdminLTE, Bootstrap, Bootstrap Icons, SweetAlert2)
 │   └── css/
@@ -102,8 +124,10 @@ Perintah ini membuat database `db_ieee_sb_ipb` beserta 11 tabel dan data awal.
 
 ### 2. Sesuaikan koneksi database
 
-Ubah `$host`, `$port`, `$dbname`, `$user`, dan `$password` di `config/db.php`
-sesuai PostgreSQL di komputer Anda.
+Salin `config/db.example.php` menjadi `config/db.php`, lalu ubah `$host`,
+`$port`, `$dbname`, `$user`, dan `$password` di `config/db.php` sesuai
+PostgreSQL di komputer Anda. File yang dibagikan hanya berisi placeholder
+`GANTI_PASSWORD_POSTGRES`, bukan password asli.
 
 ### 3. Jalankan aplikasi
 

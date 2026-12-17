@@ -38,12 +38,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $data['catatan']             = trim($_POST['catatan'] ?? '');
 
     if ($data['tanggal_pengajuan'] === '') $errors[] = "Tanggal pengajuan wajib diisi.";
+    if ($data['tanggal_pengajuan'] !== '' && $data['tanggal_persetujuan'] !== ''
+        && $data['tanggal_persetujuan'] < $data['tanggal_pengajuan']) {
+        $errors[] = "Tanggal persetujuan tidak boleh lebih awal dari tanggal pengajuan.";
+    }
     if (!is_numeric($data['anggaran']) || (float)$data['anggaran'] < 0) {
         $errors[] = "Anggaran wajib berupa angka minimal 0.";
     }
     if (!in_array($data['status'], $statusValid, true)) $errors[] = "Status proposal tidak valid.";
 
     if (empty($errors)) {
+      try {
         $upd = $pdo->prepare("
             UPDATE proposal
             SET tanggal_pengajuan = :tanggal_pengajuan,
@@ -64,6 +69,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         setFlash('success', 'Data proposal berhasil diperbarui.');
         header('Location: index.php');
         exit;
+      } catch (PDOException $e) {
+        $errors[] = ($e->getCode() === '23514')
+            ? "Tanggal persetujuan tidak boleh lebih awal dari tanggal pengajuan."
+            : "Gagal memperbarui proposal.";
+      }
     }
 }
 
@@ -96,11 +106,11 @@ require_once __DIR__ . '/../layout/header.php';
             </div>
             <div class="col-md-4">
                 <label class="form-label fw-semibold">Tanggal Pengajuan <span class="text-danger">*</span></label>
-                <input type="date" name="tanggal_pengajuan" class="form-control" value="<?= e($data['tanggal_pengajuan']) ?>" required>
+                <input type="date" id="tanggal_pengajuan" name="tanggal_pengajuan" class="form-control" value="<?= e($data['tanggal_pengajuan']) ?>" required>
             </div>
             <div class="col-md-4">
                 <label class="form-label fw-semibold">Tanggal Persetujuan (Opsional)</label>
-                <input type="date" name="tanggal_persetujuan" class="form-control" value="<?= e($data['tanggal_persetujuan']) ?>">
+                <input type="date" id="tanggal_persetujuan" name="tanggal_persetujuan" class="form-control" value="<?= e($data['tanggal_persetujuan']) ?>" min="<?= e($data['tanggal_pengajuan']) ?>">
             </div>
             <div class="col-md-4">
                 <label class="form-label fw-semibold">Status Proposal <span class="text-danger">*</span></label>
@@ -121,5 +131,11 @@ require_once __DIR__ . '/../layout/header.php';
         </div>
     </form>
 </div>
+
+<script>
+document.getElementById('tanggal_pengajuan').addEventListener('change', function () {
+    document.getElementById('tanggal_persetujuan').min = this.value;
+});
+</script>
 
 <?php require_once __DIR__ . '/../layout/footer.php'; ?>

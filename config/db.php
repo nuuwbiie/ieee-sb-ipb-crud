@@ -1,5 +1,5 @@
 <?php
-// db.php
+// db.php — salin dari config/db.example.php, lalu sesuaikan kredensial lokal Anda.
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -9,7 +9,7 @@ $host     = 'localhost';
 $port     = '5432';
 $dbname   = 'db_ieee_sb_ipb';
 $user     = 'postgres';
-$password = 'postgres'; // <-- GANTI dengan password user postgres di komputer Anda
+$password = 'GANTI_PASSWORD_POSTGRES'; // <-- GANTI dengan password user postgres di komputer Anda
  
 $dsn = "pgsql:host=$host;port=$port;dbname=$dbname;";
  
@@ -48,6 +48,8 @@ function badgeStatus(string $status): string {
         'Disetujui'  => 'success',
         'Ditolak'    => 'danger',
         'Aktif'      => 'success',
+        'Nonaktif'   => 'secondary',
+        'Persiapan'  => 'warning text-dark',
     ];
     $warna = $map[$status] ?? 'secondary';
     return '<span class="badge bg-' . $warna . '">' . e($status) . '</span>';
